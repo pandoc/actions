@@ -70,9 +70,8 @@ runs:
                 sudo installer -pkg ./$INSTALLER -target '/'
                 ;;
             ("Windows")
-                unzip "$INSTALLER"
-                mv pandoc-${{ env.PANDOC_VERSION }}/pandoc /usr/bin/pandoc
-                rm -rf pandoc-${{ env.PANDOC_VERSION }}
+                unzip -q "$INSTALLER" -d "$RUNNER_TEMP"
+                printf '%s\n' "$RUNNER_TEMP\\pandoc-$PANDOC_VERSION" >> "$GITHUB_PATH"
                 ;;
             (*)
                 echo "$RUNNER_OS not supported"
